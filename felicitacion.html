@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Feliz cumpleaños!</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>¡Feliz cumpleaños, Kris!</h1>
+
+  <p>¡Hoy es tu día, Kris! Que lo disfrutes tanto como un gol en el último minuto.</p>
+  <p>Gracias por tantos momentos y tantas risas. Contigo hasta un día cualquiera se vuelve especial.</p>
+  <p>Deseo que en este nuevo nivel de tu vida cumplas tus metas, ganes muchas partidas y nunca te falten motivos para sonreír.</p>
+  <p>Pide un deseo y celebra en grande, porque te lo mereces. ¡Te quiero mucho! 💗</p>
+
+  <!-- mensaje con sus cosas favoritas -->
+  <div class="favoritos">
+    <p>🗡️ Que tengas el valor de Link en cada aventura.</p>
+    <p>🥊 Que en Smash nadie te saque de la pantalla.</p>
+    <p>🚀 Que en Rocket League nunca te falte turbo.</p>
+    <p>⚽ Y que el Betis y el Barça te regalen muchas victorias. ¡Viva el Betis y visca el Barça!</p>
+  </div>
+
+  <!-- marcador del minijuego -->
+  <p id="marcador">Toca la pelota para meter un gol ⚽</p>
+
+  <!-- jardín: cada línea repite una flor dibujada abajo (loto o lirio) -->
+  <div class="flores">
+    <svg viewBox="0 0 100 160"><use href="#lirio"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#loto"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#lirio"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#loto"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#lirio"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#loto"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#lirio"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#loto"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#lirio"/></svg>
+    <svg viewBox="0 0 100 160"><use href="#loto"/></svg>
+  </div>
+
+  <!-- pelota de fútbol: el div la mueve de lado y el svg la hace rebotar -->
+  <div class="pelota">
+    <svg viewBox="0 0 100 100">
+      <defs>
+        <clipPath id="borde"><circle cx="50" cy="50" r="47"/></clipPath>
+      </defs>
+      <circle cx="50" cy="50" r="47" fill="white"/>
+      <g clip-path="url(#borde)" fill="#111" stroke="#111" stroke-width="2">
+        <polygon points="50,33 66,45 60,64 40,64 34,45"/>
+        <path d="M50 33V14M66 45L84 39M60 64L71 80M40 64L29 80M34 45L16 39" fill="none"/>
+        <polygon points="38,0 62,0 62,10 50,16 38,10"/>
+        <polygon points="84,39 90,22 105,30 103,50 92,50"/>
+        <polygon points="71,80 86,76 90,95 70,105 62,92"/>
+        <polygon points="29,80 38,92 30,105 10,95 14,76"/>
+        <polygon points="16,39 8,50 -3,50 -5,30 10,22"/>
+      </g>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#111" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <audio id="musica" src="Musica.mp3" loop></audio>
+
+  <!-- dibujo de cada flor, se define una sola vez y se repite con <use> -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="loto" viewBox="0 0 100 160">
+      <path d="M50 75V160" stroke="#6a994e" stroke-width="5"/>
+      <ellipse cx="50" cy="142" rx="38" ry="11" fill="#7fb069"/>
+      <!-- pétalos de afuera -->
+      <path d="M50 78C25 80 8 68 3 48C25 46 42 58 50 78Z" fill="#f06292"/>
+      <path d="M50 78C75 80 92 68 97 48C75 46 58 58 50 78Z" fill="#f06292"/>
+      <!-- pétalos de en medio -->
+      <path d="M50 78C26 70 16 48 19 26C39 34 52 56 50 78Z" fill="#f8a5c2"/>
+      <path d="M50 78C74 70 84 48 81 26C61 34 48 56 50 78Z" fill="#f8a5c2"/>
+      <!-- pétalo del centro -->
+      <path d="M50 78C30 55 34 30 50 10C66 30 70 55 50 78Z" fill="#fcd5e5"/>
+    </symbol>
+    <symbol id="lirio" viewBox="0 0 100 160">
+      <path d="M50 70V160" stroke="#6a994e" stroke-width="5"/>
+      <path d="M50 150C25 140 22 120 24 112C38 118 48 132 50 150Z" fill="#7fb069"/>
+      <!-- seis pétalos en punta, girados alrededor del centro -->
+      <g fill="#fff4fa" stroke="#ff8fc0" stroke-width="1.5">
+        <path id="petalo" d="M50 48C36 36 38 18 50 2C62 18 64 36 50 48Z"/>
+        <use href="#petalo" transform="rotate(60 50 48)"/>
+        <use href="#petalo" transform="rotate(120 50 48)"/>
+        <use href="#petalo" transform="rotate(180 50 48)"/>
+        <use href="#petalo" transform="rotate(240 50 48)"/>
+        <use href="#petalo" transform="rotate(300 50 48)"/>
+      </g>
+      <!-- estambres -->
+      <path d="M50 48L40 32M50 48L50 28M50 48L60 32" stroke="#c9a227" stroke-width="2"/>
+      <g fill="#e0861a">
+        <circle cx="40" cy="32" r="3"/>
+        <circle cx="50" cy="28" r="3"/>
+        <circle cx="60" cy="32" r="3"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script>
+    // reproduce la música; si el navegador la bloquea, suena al primer toque
+    const musica = document.getElementById("musica");
+    musica.play().catch(() => document.addEventListener("click", () => musica.play(), { once: true }));
+
+    // cada toque a la pelota suma un gol
+    let goles = 0;
+    document.querySelector(".pelota svg").addEventListener("pointerdown", () => {
+      goles++;
+      document.getElementById("marcador").textContent = "¡GOOOL! Llevas " + goles + " ⚽";
+    });
+  </script>
+</body>
+</html>
